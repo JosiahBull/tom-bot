@@ -76,12 +76,12 @@ impl MigrationTrait for Migration {
                     )
                     .col(
                         ColumnDef::new(Payment::IndividualUsers)
-                            .array(ColumnType::BigUnsigned(None))
+                            .array(ColumnType::BigUnsigned)
                             .not_null(),
                     )
                     .col(
                         ColumnDef::new(Payment::IndividualAmounts)
-                            .array(ColumnType::BigInteger(None))
+                            .array(ColumnType::BigInteger)
                             .not_null(),
                     )
                     .col(ColumnDef::new(Payment::ImagePath).string().not_null())
