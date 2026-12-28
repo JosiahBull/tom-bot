@@ -60,12 +60,12 @@ impl ColumnTrait for Column {
             Self::CreatedAt => ColumnType::DateTime.def(),
             Self::OriginatingMessageId => ColumnType::BigInteger.def(),
             Self::IndividualUsers => {
-                ColumnType::Array(sea_orm::sea_query::SeaRc::new(ColumnType::BigInteger)).def()
+                ColumnType::Array(std::sync::Arc::new(ColumnType::BigInteger)).def()
             }
             Self::IndividualAmounts => {
-                ColumnType::Array(sea_orm::sea_query::SeaRc::new(ColumnType::BigInteger)).def()
+                ColumnType::Array(std::sync::Arc::new(ColumnType::BigInteger)).def()
             }
-            Self::ImagePath => ColumnType::String(None).def(),
+            Self::ImagePath => ColumnType::String(sea_orm::sea_query::StringLen::None).def(),
         }
     }
 }

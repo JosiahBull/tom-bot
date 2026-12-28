@@ -68,11 +68,15 @@ impl ColumnTrait for Column {
             Self::UserId => ColumnType::BigInteger.def(),
             Self::CreatedAt => ColumnType::DateTime.def(),
             Self::Bought => ColumnType::Boolean.def(),
-            Self::Item => ColumnType::String(None).def(),
+            Self::Item => ColumnType::String(sea_orm::sea_query::StringLen::None).def(),
             Self::Quantity => ColumnType::BigInteger.def(),
             Self::Personal => ColumnType::Boolean.def(),
-            Self::Store => ColumnType::String(None).def().null(),
-            Self::Notes => ColumnType::String(None).def().null(),
+            Self::Store => ColumnType::String(sea_orm::sea_query::StringLen::None)
+                .def()
+                .null(),
+            Self::Notes => ColumnType::String(sea_orm::sea_query::StringLen::None)
+                .def()
+                .null(),
         }
     }
 }
